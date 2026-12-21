@@ -1,0 +1,90 @@
+{
+  "name": "harmony-toolbox",
+  "productName": "鸿蒙工具箱",
+  "version": "1.1.0",
+  "description": "面向鸿蒙手机的 Windows 桌面工具箱，支持屏幕控制、应用管理、电量与性能监控、HAP 安装",
+  "author": "Harmony Toolbox",
+  "license": "MIT",
+  "private": true,
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "icon": "node scripts/make-icon.mjs",
+    "prepare:tools": "node scripts/prepare-tools.mjs",
+    "dist": "npm run prepare:tools && electron-vite build && electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "electron": "44.7.2",
+    "electron-builder": "26.15.3",
+    "electron-vite": "5.0.0",
+    "lucide-react": "1.57.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vitest": "5.0.5"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true,
+    "electron-winstaller@5.4.0": true
+  },
+  "build": {
+    "appId": "cn.harmony.toolbox",
+    "productName": "鸿蒙工具箱",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/uitest-sdk/**"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bin",
+        "to": "bin"
+      },
+      {
+        "from": "resources/uitest",
+        "to": "uitest"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable"
+        }
+      ],
+      "requestedExecutionLevel": "asInvoker",
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "HarmonyToolbox-${version}-portable.${ext}"
+    },
+    "artifactName": "HarmonyToolbox-${version}-${arch}.${ext}"
+  },
+  "dependencies": {
+    "uitest-sdk": "^0.11.2"
+  }
+}

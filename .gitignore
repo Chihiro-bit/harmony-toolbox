@@ -1,0 +1,18 @@
+node_modules/
+out/
+release/
+.tools-cache/
+*.log
+test-results/
+shots/
+.htbox-test-data*/
+.refs/
+.env
+.env.*
+!.env.example
+# 本机截图可能包含设备标识、应用列表或系统日志
+docs/screenshots/overview*.png
+docs/screenshots/logs.png
+docs/screenshots/settings.png
+docs/screenshots/apps.png
+docs/screenshots/screen.png
